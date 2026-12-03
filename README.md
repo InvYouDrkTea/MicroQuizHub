@@ -46,7 +46,8 @@ The defined values of status code are as follows:
 - 0 - No error
 - 1 - Token invalid
 - 2 - Submitted (duplicate submissions are not allowed)
-- 3 - Closed \
+- 3 - Closed
+
 If an exception other than those defined above occurs, the value of the code field will be equal to the HTTP status code.
 
 ## Quiz configuration
@@ -59,6 +60,7 @@ If an exception other than those defined above occurs, the value of the code fie
     "allow_resubmit": <bool>
 }
 ```
+The `id` and `paper` fields must exist and have the correct types. If the `group` field is missing, `false`, or has the wrong type, the `allow_resubmit` field is forced to be `true`. The `deadline` field uses a timestamp in seconds. The default values for the `group` and `deadline` fields are `null`, and the default value for the `allow_resubmit` field is `false`.
 
 ## Paper configuration
 ```json
@@ -68,13 +70,16 @@ If an exception other than those defined above occurs, the value of the code fie
     "mime_type": "<mime_type>",
     "paper": [
         {
-            "type": "single_selection/multiple_selection/single_line/multiple_line",
+            "type": "single_selection/multiple_selection/single_line/multiple_line/graphic",
             "prompt": "<Prompt, like '[1]'.>",
-            "option": ["A", "B", "<Option prompt, like 'C'>"]
+            "option": ["A", "B", "<Option prompt, like 'C'>"],
+            "prototype": "<url>",
+            "mime_type": "<mime_type>"
         }
     ]
 }
 ```
+The `id`, `content`, `mime_type`, and `paper` fields must exist and be of the correct type. Each element in the `paper` field must have a `type` and a `prompt` field that exist and have the correct type. Multiple choice questions must have an `option` field that exists and has the correct type. Drawing questions can optionally have `prototype` and `mime_type` fields, with `mime_type` defaulting to `image/png`.
 
 ## Group configuration
 ```json
@@ -83,5 +88,23 @@ If an exception other than those defined above occurs, the value of the code fie
 	"token":[
 		"<token>"
 	]
+}
+```
+
+## Result configuration
+```json
+{
+    "id": "<quiz_id>",
+    "result": [
+        {
+            "token": "<token>",
+            "result": [
+                {
+                    "answer": <answer>,
+                    "mark": <mark>
+                }
+            ]
+        }
+    ]
 }
 ```
