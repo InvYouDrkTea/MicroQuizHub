@@ -96,12 +96,9 @@ def verify():
     if not verify_token(quiz_id, token):
         return jsonify(return_json(1, "Token invalid"))
 
-    answer_data = res.get_answer(quiz_id)
     allow_resubmit = quiz_config.get("allow_resubmit", False)
-    if answer_data is not None and not allow_resubmit:
-        for entry in answer_data.get("answer", []):
-            if entry.get("token") == token:
-                return jsonify(return_json(2, "Submitted, resubmission not allowed"))
+    if not allow_resubmit and has_submitted(quiz_id, token):
+        return jsonify(return_json(2, "Submitted, resubmission not allowed"))
 
     return jsonify(return_json(0, "OK"))
 
