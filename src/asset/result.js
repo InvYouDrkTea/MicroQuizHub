@@ -151,8 +151,9 @@
                 return { success: true };
             } else if (result.code === 1) {
                 return { success: false, message: '访问令牌无效' };
-            } else if (result.code === 2) {
-                return { success: false, message: '不允许重复提交' };
+            } else if (result.code === 2 || result.code === 3) {
+                // 重复提交 / 已截止：查看结果场景应忽略，继续请求 /result 由后端自行校验
+                return { success: true };
             } else {
                 return { success: false, message: '验证失败' };
             }
