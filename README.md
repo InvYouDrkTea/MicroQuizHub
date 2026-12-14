@@ -4,7 +4,7 @@
 This is a web server program, powered by Flask framework, you can use this server to publish exam or survey.
 
 ## Run
-You can place your launch script at anywhere, just import package `main` in `src`, use Flask development server or your WSGI server.
+You can place your launch script at anywhere, just import package `main` in `src`, use Flask development server or your WSGI server. WSGI server must be configured to limit a single worker process.
 ```python
 import main
 main.app.run()
